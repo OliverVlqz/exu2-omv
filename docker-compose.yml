@@ -1,0 +1,28 @@
+services:
+  discounts:
+    image: client:latest-v4
+    build:
+      context: ./dis-client
+      args:
+        API_URL: http://localhost:8081/api-discount
+    container_name: cliente_descuentos
+    ports:
+      - '3000:80'
+    networks:
+      - i2ex-omv-net
+
+  calculator:
+    image: calculator:latest-v4
+    build:
+      context: ./dis-server
+    container_name: servicio_descuentos
+    environment:
+      SERVER_PORT: 8080
+    ports:
+      - '8081:8080'
+    networks:
+      - i2ex-omv-net
+
+networks:
+  i2ex-omv-net:
+    external: true
